@@ -1,12 +1,17 @@
 # Codex User Manager
 
-一个本地优先的 macOS 多 ChatGPT 账号会话与 Codex 用量管理工具。当前发布版本为 **v0.1.0**，仅提供 **Apple Silicon（arm64）** 安装包，要求 macOS 12 或更高版本。
+一个本地优先的多 ChatGPT 账号会话与 Codex 用量管理工具。当前发布版本为 **v0.1.0**，提供 **Apple Silicon（arm64）** 和 **Windows x64** 安装包。
+
+- macOS：要求 macOS 12 或更高版本，仅支持 Apple Silicon。
+- Windows：64 位 Windows，需要本机已安装 Google Chrome。
 
 > 当前版本是安全 PoC。ChatGPT 会话与用量页都不是面向第三方自动化的公开稳定 API，结构可能随时改变；解析不确定时，应用会停止自动退出。请先用测试账号验证。
 
 ## 下载与安装
 
-**[下载 Codex User Manager v0.1.0（macOS arm64）](https://github.com/xiaobing1103/Codex-User-Manager/releases/download/v0.1.0/Codex-User-Manager-0.1.0-mac-arm64.zip)**
+### macOS（Apple Silicon）
+
+**[下载 macOS arm64 版](https://github.com/xiaobing1103/Codex-User-Manager/releases/download/v0.1.0/Codex-User-Manager-0.1.0-mac-arm64.zip)**
 
 1. 下载并解压 `Codex-User-Manager-0.1.0-mac-arm64.zip`。
 2. 将 `Codex User Manager.app` 拖入“应用程序”文件夹。
@@ -14,6 +19,16 @@
 4. 如果系统只显示“打开方式”拦截提示：前往 **系统设置 → 隐私与安全性**，在安全区域点击“仍要打开”，再确认打开。
 
 应用使用 ad-hoc 签名，**没有经过 Apple 公证**，首次启动出现 Gatekeeper 提示是预期行为。请只从本仓库的 Releases 页面下载。
+
+### Windows（x64）
+
+**[下载 Windows x64 版](https://github.com/xiaobing1103/Codex-User-Manager/releases/download/v0.1.0/Codex-User-Manager-0.1.0-win-x64.zip)**
+
+1. 下载并解压 `Codex-User-Manager-0.1.0-win-x64.zip`。
+2. 双击 `Codex User Manager.exe` 运行，无需安装。
+3. 确保本机已经安装 Google Chrome；应用会使用它打开账号登录窗口和后台用量检测。
+
+Windows 版是由同一份 v0.1.0 应用代码和官方 Electron 运行时重新打包的 x64 便携版，未进行代码签名，SmartScreen 可能提示“Windows 已保护你的电脑”。请先核对下方 SHA-256，确认一致后再选择“更多信息 → 仍要运行”。该版本尚未在 Windows 实机上进行完整回归。
 
 ## 基本使用
 
@@ -62,17 +77,13 @@ Codex User Manager/
 
 ## 文件校验
 
-下载后可在终端进入下载目录，并执行：
+校验文件见 [SHA256SUMS.txt](https://github.com/xiaobing1103/Codex-User-Manager/blob/main/SHA256SUMS.txt)。macOS 下载后可在终端进入下载目录并执行：
 
 ```bash
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-对应的 SHA-256：
-
-```text
-f2d28469d678da6d7cf376da2ae1be1fbee2086f0e8a6637eed9af81e7245697  Codex-User-Manager-0.1.0-mac-arm64.zip
-```
+Windows 可在 PowerShell 或命令提示符中执行 `certutil -hashfile Codex-User-Manager-0.1.0-win-x64.zip SHA256`，并与校验文件中的值比较。
 
 ## 已知限制
 
