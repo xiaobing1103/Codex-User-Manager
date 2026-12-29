@@ -1,1 +1,2 @@
 f2d28469d678da6d7cf376da2ae1be1fbee2086f0e8a6637eed9af81e7245697  Codex-User-Manager-0.1.0-mac-arm64.zip
+c127c4ac0648583b7f7eedc7ad706d5eb23f509797b6511b2b60d1b9bbf51c70  Codex-User-Manager-0.1.0-win-x64.zip
